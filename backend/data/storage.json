@@ -1,0 +1,48 @@
+{
+  "users": {
+    "student-default": {
+      "id": "student-default",
+      "name": "Teja",
+      "safetyIndex": 50,
+      "totalScore": 100,
+      "unlockedLevel": 2,
+      "completedLevels": [
+        1
+      ],
+      "badges": [
+        "Water Systems Sentinel"
+      ],
+      "completedAt": null,
+      "certificateCode": null,
+      "history": [
+        {
+          "timestamp": "2026-11-03T14:37:03.240Z",
+          "levelId": 1,
+          "scenarioId": "m1-s1",
+          "stage": "Equalization Basin Alarm",
+          "isCorrect": false,
+          "scoreDelta": -30,
+          "safetyDelta": -25
+        },
+        {
+          "timestamp": "2026-11-03T14:37:09.117Z",
+          "levelId": 1,
+          "scenarioId": "m1-s2",
+          "stage": "Chemical Coagulation Optimization",
+          "isCorrect": true,
+          "scoreDelta": 25,
+          "safetyDelta": 10
+        },
+        {
+          "timestamp": "2026-11-03T14:37:14.342Z",
+          "levelId": 1,
+          "scenarioId": "m1-s3",
+          "stage": "Final Discharge Compliance Check",
+          "isCorrect": false,
+          "scoreDelta": -25,
+          "safetyDelta": -20
+        }
+      ]
+    }
+  }
+}

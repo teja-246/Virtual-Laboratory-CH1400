@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased m-0 p-0 overflow-hidden;
+    user-select: none;
+  }
+  #root { width: 100vw; height: 100vh; overflow: hidden; }
+}
+
+.game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0d1117;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.hud-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.mission-popup {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 20;
+  pointer-events: all;
+}
+
+.dialog-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: all;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.sop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: all;
+  background: rgba(0,0,0,0.80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+@keyframes alarmBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.alarm-blink { animation: alarmBlink 0.7s ease-in-out infinite; }
+
+.scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.slide-up { animation: slideUp 0.3s ease-out forwards; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.fade-in { animation: fadeIn 0.25s ease-out forwards; }
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.bounce-soft { animation: bounce-soft 1.2s ease-in-out infinite; }
+
+.hazard-bar {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #f59e0b 0px, #f59e0b 12px, #1e293b 12px, #1e293b 24px);
+}
+
+.dpad-btn {
+  @apply w-12 h-12 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-xl font-bold flex items-center justify-center active:bg-amber-500/30 active:border-amber-500 transition select-none;
+  touch-action: none;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }

@@ -1,0 +1,23 @@
+{
+  "name": "industrial-safety-ch1400",
+  "version": "1.0.0",
+  "description": "Interactive Industrial Safety & Environmental Engineering Educational Game (CH1400)",
+  "scripts": {
+    "server": "node backend/server.js",
+    "client": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "start": "node backend/server.js"
+  },
+  "keywords": [
+    "industrial-safety",
+    "environmental-engineering",
+    "ch1400",
+    "hazop",
+    "factories-act-1948",
+    "bis",
+    "react",
+    "express"
+  ],
+  "author": "Antigravity Pair Programmer",
+  "license": "ISC"
+}
